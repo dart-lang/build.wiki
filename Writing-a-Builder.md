@@ -15,6 +15,17 @@ If a `Builder` has an empty string key in `buildExtensions` then every input wil
 
 ## Working around the restrictions
 
+### Builders which produce an unknown number of outputs
+
 Often codegen is used to build Dart code - in these cases we can usually generate all of the code in a single file. Dart does not have restrictions like Java does - we don't need a 1:1 mapping between files and classes.
 
 If it's not possible to generate the output into a set of files known ahead of time it's possible to write them to a single archive.
+
+### Builders which are based on an unknown number of inputs
+
+In Barback it was possible to write an `AggregateTransformer`, but there is no matching concept as `Builder` - outputs must be known statically and must share a `basename` with their input.
+
+In most cases the expected file is known statically, so the package can have a placeholder (with a different extension) where that file should be created. For example: if a Builder is meant to produce the file `lib/foo.dart` and use as inputs existing Dart files in `lib/`.
+- Write an empty file to `lib/foo.placeholder`
+- Use the extension config `{'.placeholder': ['.dart']}`
+- Ignore the `buildStep.inputId` and find the real inputs with `buildStep.findAssets(new Glob('lib/*dart')`
