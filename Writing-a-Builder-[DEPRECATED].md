@@ -1,0 +1,1 @@
+Content moved to https://github.com/dart-lang/build/blob/master/docs/writing_a_builder.md
